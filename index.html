@@ -58,6 +58,26 @@ button.small{padding:8px 12px;font-size:13px;border-radius:10px}
 .stars{display:flex;gap:3px}
 .stars svg{width:16px;height:16px}
 .pill{background:var(--accent-soft);color:var(--accent-ink);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700}
+#rank .podium{display:flex;align-items:flex-end;gap:6px;padding:4px 0 0}
+#rank .pcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+#rank .pav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:0 0 auto}
+#rank .pnm{font-size:12px;font-weight:700;text-align:center;overflow-wrap:anywhere;line-height:1.35;max-height:2.7em;overflow:hidden}
+#rank .pst{display:flex;gap:2px;color:var(--accent);flex:0 0 auto}
+#rank .pst svg{width:12px;height:12px}
+#rank .pbar{width:100%;border-radius:12px 12px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-weight:800;font-size:15px}
+#rank .plist{border-top:1px solid var(--line);margin-top:12px}
+#rank .prow{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+#rank .plist .prow:first-child{border-top:0}
+#rank .rk{width:26px;height:26px;border-radius:8px;background:var(--surface-2);color:var(--brand-strong);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+#rank .nm{flex:1 1 auto;min-width:0}
+#rank .nm b{display:block;font-size:14px;overflow-wrap:anywhere;line-height:1.45}
+#rank .nm .pst{margin-top:3px}
+#rank .prow .pill{direction:ltr;white-space:nowrap;flex:0 0 auto}
+#rank .you{background:var(--accent-soft);color:var(--accent-ink);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800;flex:0 0 auto;align-self:center}
+#rank .prow.me{background:rgba(192,154,62,.14);border-radius:10px;padding-inline:8px;margin-inline:-8px;border-top-color:transparent}
+#rank .prow.me .rk{background:var(--accent);color:#12332C}
+#rank .pcol.me .pav{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent)}
+#rank .pcol .you{margin-top:-2px}
 .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
 .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
 .q{font-size:calc(16px * var(--fs));font-weight:700;line-height:1.8;color:var(--ink);margin:6px 0 12px}
@@ -233,8 +253,8 @@ canvas{width:100%;border-radius:12px;border:1px solid var(--line)}
   </section>
 
   <!-- 6) لوحة الصدارة -->
-  <section id="board" class="hide">
-    <div class="card"><div class="lbl">الصدارة</div><h2>أعلى النتائج</h2><p class="note" id="boardMsg">بيتحمّل…</p></div>
+  <section id="rank" class="hide">
+    <div class="card"><div class="lbl">لوحة الصدارة</div><h2 id="rankTitle">أعلى النتائج</h2><p class="note" id="boardMsg">بيتحمّل…</p></div>
     <div class="card" id="boardList"></div>
     <div class="btnrow"><button class="alt" id="boardBack">رجوع</button></div>
   </section>
@@ -248,7 +268,7 @@ const REST = (p, o = {}) => fetch(CFG.url + "/rest/v1/" + p, {
   ...o, headers: { apikey: CFG.key, Authorization: "Bearer " + CFG.key, "Content-Type": "application/json", ...(o.headers || {}) }
 });
 const $ = id => document.getElementById(id);
-const show = id => ["home","quiz","done","review","game","board"].forEach(s => $(s).classList.toggle("hide", s !== id));
+const show = id => ["home","quiz","done","review","game","rank"].forEach(s => $(s).classList.toggle("hide", s !== id));
 const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.8l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg>';
@@ -1002,20 +1022,77 @@ async function gameSixty() {
   await start(0);
 }
 
+const ARNUM = n => Number(n).toLocaleString("ar-EG");
+const scoreStars = pct => pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.5 ? 1 : 0;
+const starsHtml = n => `<span class="pst">${[1, 2, 3].map(i => i <= n ? STAR : STAR_OUT).join("")}</span>`;
+const bestName = x => (x.row.students && x.row.students.name) || "—";
+
+function renderBoard(list, lesson) {
+  $("rankTitle").textContent = (lesson && lesson.title) || "أعلى النتائج";
+  if (!list.length) {
+    $("boardMsg").textContent = "لسه مفيش نتائج في الدرس ده.";
+    $("boardList").innerHTML = '<p class="note">أول ما حد يخلّص الدرس، اسمه هيظهر هنا.</p>';
+    return;
+  }
+  $("boardMsg").textContent = ARNUM(list.length) + " طالب · أعلى نتيجة لكل طالب";
+  const meId = S.studentId;
+  const isMe = x => meId && x.row.student_id === meId;
+  let html = "", rest = list;
+  if (list.length >= 3) {
+    const step = [list[1], list[0], list[2]];
+    const hgt = { 1: 92, 2: 66, 3: 52 }, bg = { 1: "var(--accent)", 2: "#C9D3D0", 3: "#C79A6B" };
+    html += '<div class="podium">' + step.map(x => {
+      const name = bestName(x), k = x.rank > 3 ? 3 : x.rank;
+      return `<div class="pcol${isMe(x) ? " me" : ""}">
+        <div class="pav" style="background:${bg[k]};color:#12332C">${esc(name.trim().charAt(0))}</div>
+        <div class="pnm">${esc(name)}</div>
+        ${isMe(x) ? '<span class="you">أنت</span>' : ""}
+        ${starsHtml(scoreStars(x.p))}
+        <div class="pbar" style="height:${hgt[k]}px;background:${bg[k]};color:#12332C">${x.rank}</div>
+      </div>`;
+    }).join("") + "</div>";
+    rest = list.slice(3);
+  }
+  if (rest.length) {
+    html += '<div class="plist">' + rest.map(x => `<div class="prow${isMe(x) ? " me" : ""}">
+        <div class="rk">${x.rank}</div>
+        <div class="nm"><b>${esc(bestName(x))}</b>${starsHtml(scoreStars(x.p))}</div>
+        ${isMe(x) ? '<span class="you">أنت</span>' : ""}
+        <span class="pill" dir="ltr">${x.row.score} / ${x.row.total}</span>
+      </div>`).join("") + "</div>";
+  }
+  $("boardList").innerHTML = html;
+}
+
 async function openBoard() {
+  $("rankTitle").textContent = "أعلى النتائج";
   $("boardMsg").textContent = "بيتحمّل…";
-  show("board");
+  $("boardList").innerHTML = "";
+  show("rank");
   try {
-    const r = await REST("scores?select=score,total,created_at,lesson_id,students(name)&order=created_at.desc&limit=200");
+    const r = await REST("scores?select=score,total,created_at,lesson_id,student_id,students(name)&order=created_at.desc&limit=500");
     const rows = await r.json();
-    const l = LESSONS.find(x => x.id === (rows[0] && rows[0].lesson_id)) || LESSONS[0];
-    const mine = rows.filter(x => x.lesson_id === l.id).sort((p, q) => (q.score / q.total) - (p.score / p.total)).slice(0, 10);
-    $("boardMsg").textContent = "أعلى ١٠ نتائج في «" + l.title + "»";
-    $("boardList").innerHTML = mine.map((x, i) =>
-      `<div class="lesson"><div class="meta"><b>${i + 1}. ${esc(x.students ? x.students.name : "—")}</b>
-        <small>${new Date(x.created_at).toLocaleDateString("ar-EG")}</small></div>
-        <span class="pill">${x.score} / ${x.total}</span></div>`).join("") || '<p class="note">مفيش نتائج لسه.</p>';
-  } catch (e) { $("boardMsg").textContent = "مش قادر أجيب النتائج دلوقتي."; }
+    const l = LESSONS.find(x => x.id === (rows[0] && rows[0].lesson_id)) || LESSONS[0] || { title: "أعلى النتائج" };
+    const best = new Map();
+    rows.forEach(x => {
+      if (x.lesson_id !== l.id) return;
+      const p = x.score / (x.total || 1);
+      const cur = best.get(x.student_id);
+      if (!cur || p > cur.p || (p === cur.p && x.score > cur.score)) best.set(x.student_id, { row: x, p: p });
+    });
+    const sorted = [...best.values()]
+      .sort((a, b) => b.p - a.p || b.row.score - a.row.score || (a.row.created_at < b.row.created_at ? -1 : 1));
+    let prev = null, rk = 0;
+    const list = sorted.map((x, i) => {
+      if (!prev || x.p !== prev.p || x.row.score !== prev.row.score) rk = i + 1;
+      prev = x;
+      return { row: x.row, p: x.p, rank: rk };
+    });
+    renderBoard(list, l);
+  } catch (e) {
+    $("boardMsg").textContent = "مش قادر أجيب النتائج دلوقتي.";
+    $("boardList").innerHTML = "";
+  }
 }
 
 /* ================= ربط الأزرار ================= */
