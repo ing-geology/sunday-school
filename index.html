@@ -64,7 +64,8 @@ button.small{padding:8px 12px;font-size:13px;border-radius:10px}
 #rank .pnm{font-size:12px;font-weight:700;text-align:center;overflow-wrap:anywhere;line-height:1.35;max-height:2.7em;overflow:hidden}
 #rank .pst{display:flex;gap:2px;color:var(--accent);flex:0 0 auto}
 #rank .pst svg{width:12px;height:12px}
-#rank .pbar{width:100%;border-radius:12px 12px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-weight:800;font-size:15px}
+#rank .pbar{width:100%;border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;gap:1px;padding-top:8px;font-weight:800;font-size:15px;line-height:1.15}
+#rank .psc{font-size:10px;font-weight:700;opacity:.8;direction:ltr}
 #rank .plist{border-top:1px solid var(--line);margin-top:12px}
 #rank .prow{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
 #rank .plist .prow:first-child{border-top:0}
@@ -1034,7 +1035,8 @@ function renderBoard(list, lesson) {
     $("boardList").innerHTML = '<p class="note">أول ما حد يخلّص الدرس، اسمه هيظهر هنا.</p>';
     return;
   }
-  $("boardMsg").textContent = ARNUM(list.length) + " طالب · أعلى نتيجة لكل طالب";
+  const n = list.length, word = n >= 3 && n <= 10 ? "طلاب" : "طالب";
+  $("boardMsg").textContent = ARNUM(n) + " " + word + " · أعلى نتيجة لكل طالب";
   const meId = S.studentId;
   const isMe = x => meId && x.row.student_id === meId;
   let html = "", rest = list;
@@ -1048,7 +1050,7 @@ function renderBoard(list, lesson) {
         <div class="pnm">${esc(name)}</div>
         ${isMe(x) ? '<span class="you">أنت</span>' : ""}
         ${starsHtml(scoreStars(x.p))}
-        <div class="pbar" style="height:${hgt[k]}px;background:${bg[k]};color:#12332C">${x.rank}</div>
+        <div class="pbar" style="height:${hgt[k]}px;background:${bg[k]};color:#12332C"><span>${x.rank}</span><span class="psc">${x.row.score} / ${x.row.total}</span></div>
       </div>`;
     }).join("") + "</div>";
     rest = list.slice(3);
