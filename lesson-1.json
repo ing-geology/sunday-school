@@ -34,7 +34,7 @@
     "D"
    ],
    "correct": 2,
-   "img": "img/L1_q05.jpg"
+   "img": "img/L1_q05.jpg?v=2"
   },
   {
    "idx": 3,
@@ -57,7 +57,7 @@
     "D"
    ],
    "correct": 1,
-   "img": "img/L1_q09.jpg"
+   "img": "img/L1_q09.jpg?v=2"
   },
   {
    "idx": 5,
@@ -69,7 +69,7 @@
     "نشأة المجال المغناطيسي"
    ],
    "correct": 3,
-   "img": "img/L1_q11.jpg"
+   "img": "img/L1_q11.jpg?v=2"
   },
   {
    "idx": 6,
@@ -92,7 +92,7 @@
     "حدوث التجوية الكيميائية"
    ],
    "correct": 2,
-   "img": "img/L1_q14.jpg"
+   "img": "img/L1_q14.jpg?v=2"
   },
   {
    "idx": 8,
@@ -126,7 +126,7 @@
     "احتوائه على أيونات الماغنسيوم"
    ],
    "correct": 0,
-   "img": "img/L1_q23.jpg"
+   "img": "img/L1_q23.jpg?v=2"
   },
   {
    "idx": 11,
@@ -149,7 +149,7 @@
     "احتواؤها على عنصر السيليكون"
    ],
    "correct": 2,
-   "img": "img/L1_q27.jpg"
+   "img": "img/L1_q27.jpg?v=2"
   },
   {
    "idx": 13,
@@ -161,7 +161,7 @@
     "ارتباط ذراته بروابط أيونية"
    ],
    "correct": 3,
-   "img": "img/L1_q32.jpg"
+   "img": "img/L1_q32.jpg?v=2"
   },
   {
    "idx": 14,
@@ -184,7 +184,7 @@
     "تربة / صخور / معادن"
    ],
    "correct": 3,
-   "img": "img/L1_q37.jpg"
+   "img": "img/L1_q37.jpg?v=2"
   },
   {
    "idx": 16,
@@ -196,7 +196,7 @@
     "حركة انزلاقية"
    ],
    "correct": 0,
-   "img": "img/L1_q41.jpg"
+   "img": "img/L1_q41.jpg?v=2"
   },
   {
    "idx": 17,
@@ -219,7 +219,7 @@
     "جبال الأنديز"
    ],
    "correct": 2,
-   "img": "img/L1_q44.jpg"
+   "img": "img/L1_q44.jpg?v=2"
   },
   {
    "idx": 19,
@@ -231,7 +231,7 @@
     "تصادمية"
    ],
    "correct": 1,
-   "img": "img/L1_q46.jpg"
+   "img": "img/L1_q46.jpg?v=2"
   }
  ]
 }

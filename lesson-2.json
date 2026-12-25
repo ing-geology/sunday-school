@@ -12,7 +12,7 @@
     "الغلاف الصخري / معادن"
    ],
    "correct": 2,
-   "img": "img/L2_q03.jpg"
+   "img": "img/L2_q03.jpg?v=2"
   },
   {
    "idx": 1,
@@ -24,7 +24,7 @@
     "ل"
    ],
    "correct": 1,
-   "img": "img/L2_q07.jpg"
+   "img": "img/L2_q07.jpg?v=2"
   },
   {
    "idx": 2,
@@ -47,7 +47,7 @@
     "الميكا"
    ],
    "correct": 3,
-   "img": "img/L2_q32.jpg"
+   "img": "img/L2_q32.jpg?v=2"
   },
   {
    "idx": 4,
@@ -224,7 +224,7 @@
     "التحول والانصهار"
    ],
    "correct": 1,
-   "img": "img/L2_q53.jpg"
+   "img": "img/L2_q53.jpg?v=2"
   }
  ]
 }
