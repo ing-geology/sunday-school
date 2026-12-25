@@ -45,7 +45,7 @@
     "(٤)"
    ],
    "correct": 1,
-   "img": "img/L3_q05.jpg?v=2"
+   "img": "img/L3_q05.jpg?v=3"
   },
   {
    "idx": 4,
@@ -57,7 +57,7 @@
     "صخور رسوبية"
    ],
    "correct": 2,
-   "img": "img/L3_q05.jpg?v=2"
+   "img": "img/L3_q05.jpg?v=3"
   },
   {
    "idx": 5,
@@ -124,7 +124,7 @@
     "الضخ بالغاز"
    ],
    "correct": 0,
-   "img": "img/L3_q12.jpg?v=2"
+   "img": "img/L3_q12.jpg?v=3"
   },
   {
    "idx": 11,
@@ -224,7 +224,7 @@
     "تقليل لزوجة البترول الخام"
    ],
    "correct": 1,
-   "img": "img/L3_q30.jpg?v=2"
+   "img": "img/L3_q30.jpg?v=3"
   }
  ]
 }
