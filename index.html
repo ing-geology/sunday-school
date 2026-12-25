@@ -692,13 +692,11 @@ function drawCard(stars, total) {
   const logoH = LS + 26;
 
   g.font = "800 56px " + F;
-  const nameLines = cardWrap(g, S.name || "طالب", maxW);
-  g.font = "400 27px " + F;
-  const lessLines = cardWrap(g, CUR.title || "", maxW);
+  const nameLines = cardWrap(g, (CUR && CUR.title) || "", maxW);
 
   const kickH = 26, nameLH = 78, sealD = 216, pctH = 30, starsH = 46, lessLH = 40, dateH = 30;
   const totalH = logoH + kickH + 26 + nameLines.length * nameLH + 30 + sealD + 16 + pctH +
-                 20 + starsH + 34 + lessLines.length * lessLH + 34 + dateH;
+                 20 + starsH + 34 + dateH;
   const top = 40, bottom = H - 40;
   const _contentTop = top + Math.max(16, (bottom - top - totalH) / 2);
   const logoY = _contentTop;
@@ -746,10 +744,6 @@ function drawCard(stars, total) {
   g.fillText("★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars)), cx, ty + 34);
   if ("letterSpacing" in g) g.letterSpacing = "0px";
   ty += starsH + 34;
-
-  g.fillStyle = T.lesson; g.font = "400 27px " + F;
-  lessLines.forEach(function (ln, i) { g.fillText(ln, cx, ty + lessLH * 0.74 + i * lessLH); });
-  ty += lessLines.length * lessLH + 34;
 
   const d = new Date();
   const ar = function (n) { return String(n).replace(/\d/g, function (x) { return "٠١٢٣٤٥٦٧٨٩"[x]; }); };
